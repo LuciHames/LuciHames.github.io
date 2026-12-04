@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f7f8fe" />
+    <meta
+      name="description"
+      content="AURA DASH : jeu d’arcade OVMD gratuit et illimité. Esquive les obstacles, collecte des cristaux et bats ton record."
+    />
+    <title>AURA DASH — OVMD Games</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AURA DASH — OVMD Games" />
+    <meta property="og:description" content="Trois voies. Trois vies. Tiens le plus longtemps possible dans AURA DASH, le jeu arcade gratuit OVMD." />
+    <meta property="og:url" content="https://theovmd.com/jeux/aura-dash/jouer" />
+    <meta name="twitter:card" content="summary" />
+    <meta property="og:site_name" content="OVMD Games" />
+    <meta property="og:image" content="https://theovmd.com/ovmd-original.png" />
+    <meta name="application-name" content="AURA DASH — OVMD Games" />
+    <meta name="apple-mobile-web-app-title" content="AURA DASH" />
+    <link rel="icon" href="/ovmd-original.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/ovmd-original.png" />
+    <link rel="stylesheet" href="/games/aura-dash/game.css" />
+  </head>
+  <body>
+<a class="return-site" href="/jeux/aura-dash">Retour au site OVMD</a>
+    <div id="app">
+      <header class="topbar">
+        <div class="identity">
+          <div class="identity-emblem">
+            <img
+              src="/ovmd-original.png"
+              alt="Logo officiel OVMD"
+              width="48"
+              height="48"
+            />
+          </div>
+          <div class="identity-copy">
+            <strong>OVMD <em>GAMES</em></strong
+            ><small>INDIE ARCADE · VOL. 001</small>
+          </div>
+        </div>
+        <button
+          id="audioBtn"
+          class="audio-toggle"
+          type="button"
+          aria-pressed="true"
+        >
+          ♫ Son activé
+        </button>
+      </header>
+
+      <div class="intro">
+        <div class="eyebrow">
+          <span class="live-dot"></span> NOUVEAU JEU · GRATUIT
+        </div>
+        <h1>AURA <span>DASH</span><sup>✦</sup></h1>
+        <p>Trois voies. Trois vies. Une course sans fin.</p>
+      </div>
+
+      <main class="game-layout">
+        <aside class="info-panel panel-left">
+          <div class="section-tag">LE DÉFI</div>
+          <h2>À toi de<br /><span>tenir le cap.</span></h2>
+          <p>
+            Esquive, collecte et survis aussi longtemps que possible. Les vagues se succèdent sans limite.
+          </p>
+          <div class="rule">
+            <span class="rule-symbol coral">×</span
+            ><span
+              ><strong>Évite les obstacles</strong
+              ><small>Les blocs corail font perdre une vie.</small></span
+            >
+          </div>
+          <div class="rule">
+            <span class="rule-symbol aqua">◆</span
+            ><span
+              ><strong>Attrape les cristaux</strong
+              ><small
+                >Enchaîne les prises pour multiplier tes points.</small
+              ></span
+            >
+          </div>
+          <div class="rule">
+            <span class="rule-symbol violet">◎</span
+            ><span
+              ><strong>Récupère un bouclier</strong
+              ><small>Il absorbe un obstacle à ta place.</small></span
+            >
+          </div>
+          <div class="keyboard-note">
+            CLAVIER <kbd>←</kbd> <kbd>→</kbd> <span>·</span>
+            <kbd>ESPACE</kbd> pour la pause
+          </div>
+        </aside>
+
+        <section class="console" aria-label="Jeu AURA DASH">
+          <div class="console-top">
+            <div class="stat">
+              <span>SCORE</span><strong id="score">0000</strong>
+            </div>
+            <div class="stat stat-center">
+              <span>TEMPS</span><strong id="timer">00:00</strong>
+            </div>
+            <div class="stat stat-right">
+              <span>VIES</span
+              ><strong id="lives" aria-label="3 vies">♥ ♥ ♥</strong>
+            </div>
+          </div>
+          <div id="arena" class="arena">
+            <canvas
+              id="board"
+              width="360"
+              height="520"
+              aria-label="Terrain de jeu à trois voies, toucher la moitié gauche ou droite pour se déplacer."
+            ></canvas>
+            <div class="arena-label">
+              <span id="waveStatus">VAGUE 01 · ∞</span
+              ><span id="shieldStatus" class="shield-status" hidden
+                >◎ BOUCLIER</span
+              >
+            </div>
+            <div class="lane-label" id="laneStatus">POSITION : CENTRE</div>
+            <div
+              id="toast"
+              class="game-toast"
+              role="status"
+              aria-live="polite"
+            ></div>
+            <div id="overlay" class="overlay" aria-live="polite">
+              <div id="overlayCard" class="overlay-card">
+                <div class="overlay-glyph">✦</div>
+                <div class="overlay-overline">PRÊT POUR LE DÉFI ?</div>
+                <h2>Lumière sur<br />la piste.</h2>
+                <p>Esquive, collecte et survis aussi longtemps que possible.</p>
+                <button class="primary-btn" type="button" data-action="start">
+                  JOUER <span>→</span>
+                </button>
+                <div class="overlay-tip">
+                  Touchez à gauche ou à droite pour changer de voie
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="controls">
+            <button
+              class="move-btn"
+              type="button"
+              data-move="-1"
+              aria-label="Déplacer vers la gauche"
+            >
+              <span class="move-arrow">←</span><small>GAUCHE</small>
+            </button>
+            <button
+              id="pauseBtn"
+              class="pause-btn"
+              type="button"
+              disabled
+              aria-label="Pause"
+            >
+              <span class="pause-symbol">Ⅱ</span><small>PAUSE</small>
+            </button>
+            <button
+              class="move-btn"
+              type="button"
+              data-move="1"
+              aria-label="Déplacer vers la droite"
+            >
+              <span class="move-arrow">→</span><small>DROITE</small>
+            </button>
+          </div>
+          <div class="share-row">
+            <span class="share-label"><b>↗ Défie tes amis</b><small>Ils peuvent jouer sans installer d’application.</small></span>
+            <button id="shareBtn" class="share-btn" type="button">Partager <span aria-hidden="true">↗</span></button>
+          </div>
+          <div id="shareStatus" class="share-status" role="status" aria-live="polite"></div>
+        </section>
+
+        <aside class="info-panel panel-right">
+          <div class="score-card">
+            <div class="score-icon">✧</div>
+            <span>TON MEILLEUR SCORE</span><strong id="bestScore">0000</strong
+            ><small>Enregistré sur cet appareil</small>
+          </div>
+          <div class="progress-card">
+            <div class="progress-heading">
+              <span>PROCHAINE VAGUE</span><b id="waveSide">Vague 1 · ∞</b>
+            </div>
+            <div class="progress-track"><div id="progressFill"></div></div>
+            <div class="progress-steps">
+              <span>0s</span><span>10s</span><span>20s</span><span>30s</span>
+            </div>
+          </div>
+          <div class="mini-note">
+            <span class="mini-note-icon">✳</span>
+            <div>
+              <strong>Un défi. Sans limite.</strong>
+              <p>                Aucun compte nécessaire. Joue, partage et dépasse
+                ton record.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </main>
+      <footer>
+        <span>UN JEU <b>OVMD</b></span
+        ><span>CRÉÉ POUR LE PLAISIR DE JOUER · 2026</span>
+      </footer>
+    </div>
+    <script type="module" src="/games/aura-dash/game.js"></script>
+  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64c850e2c081fd5',t:'MTc5NjQwNTIyNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64c850e2c081fd5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
